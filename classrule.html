@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quản&nbsp;lý lớp&nbsp;học</title>
+  <style>
+    /* Reset some basic styles */
+    body, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+    }
+    #container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    /* Sidebar styles */
+    #sidebar {
+      width: 30%;
+      background-color: #0d47a1; /* dark blue background */
+      color: #ffffff;
+      box-sizing: border-box;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    /* Main navigation button */
+    .nav-item {
+      margin-bottom: 8px;
+    }
+    .main-btn {
+      width: 100%;
+      background-color: #1e88e5;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      margin: 4px 0;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    .main-btn:hover {
+      background-color: #1565c0;
+    }
+    /* Sub navigation */
+    .sub-nav {
+      display: none;
+      margin-left: 12px;
+    }
+    .sub-btn {
+      width: 100%;
+      background-color: #1976d2;
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      margin: 2px 0;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .sub-btn:hover {
+      background-color: #0d47a1;
+    }
+    .sub-btn.active {
+      background-color: #90caf9;
+      color: #0d47a1;
+    }
+    /* Content area styles */
+    #content {
+      width: 70%;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .section-content {
+      display: none;
+    }
+    .section-content.active {
+      display: block;
+    }
+    .section-content h2 {
+      margin-bottom: 16px;
+      color: #0d47a1;
+    }
+    .section-content h3 {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      color: #1565c0;
+    }
+    .section-content h4 {
+      margin-top: 12px;
+      margin-bottom: 6px;
+      color: #1976d2;
+    }
+    p {
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    strong {
+      font-weight: bold;
+    }
+    /* Highlighted callout box */
+    .highlight-box {
+      background-color: #e3f2fd; /* very light blue */
+      border-left: 5px solid #1e88e5;
+      padding: 12px;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    th, td {
+      border: 1px solid #bbb;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #1e88e5;
+      color: #ffffff;
+    }
+    /* Heading highlight on click */
+    .highlight-target {
+      background-color: #fff9c4;
+      transition: background-color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div id="sidebar">
+      <!-- Giới thiệu navigation with sub items -->
+      <div class="nav-item">
+        <button class="main-btn" data-target="gioithieu">GIỚI THIỆU</button>
+        <div class="sub-nav">
+          <button class="sub-btn" data-target="gioithieu" data-scroll="gioi-info">1. Thông tin giáo viên</button>
+          <button class="sub-btn" data-target="gioithieu" data-scroll="gioi-mucdich">2. Triết lý giảng dạy – Mục đích</button>
+          <button class="sub-btn" data-target="gioithieu" data-scroll="gioi-phongcach">2. Triết lý giảng dạy – Phong cách</button>
+          <button class="sub-btn" data-target="gioithieu" data-scroll="gioi-kythuat">2. Triết lý giảng dạy – Kỹ thuật</button>
+        </div>
+      </div>
+      <!-- Lộ trình giảng dạy navigation with sub items -->
+      <div class="nav-item">
+        <button class="main-btn" data-target="lo_trinh">PHẦN I: LỘ TRÌNH GIẢNG DẠY</button>
+        <div class="sub-nav">
+          <button class="sub-btn" data-target="lo_trinh" data-scroll="lo-giaotrinh">1. Giáo trình sử dụng</button>
+          <button class="sub-btn" data-target="lo_trinh" data-scroll="lo-giai-doan-1">2. Giai đoạn 1</button>
+          <button class="sub-btn" data-target="lo_trinh" data-scroll="lo-giai-doan-2">2. Giai đoạn 2</button>
+          <button class="sub-btn" data-target="lo_trinh" data-scroll="lo-giai-doan-3">2. Giai đoạn 3</button>
+          <button class="sub-btn" data-target="lo_trinh" data-scroll="lo-phuongphap">3. Phương pháp học</button>
+        </div>
+      </div>
+      <!-- Học phí & quy định navigation with sub items -->
+      <div class="nav-item">
+        <button class="main-btn" data-target="hocphi">PHẦN 2: HỌC PHÍ, QUY ĐỊNH & CAM KẾT</button>
+        <div class="sub-nav">
+          <button class="sub-btn" data-target="hocphi" data-scroll="hoc-bang">A1. Bảng học phí</button>
+          <button class="sub-btn" data-target="hocphi" data-scroll="hoc-hinhthuc">A2. Hình thức & Thời hạn</button>
+          <button class="sub-btn" data-target="hocphi" data-scroll="hoc-uu-dai">A3. Chính sách ưu đãi</button>
+          <button class="sub-btn" data-target="hocphi" data-scroll="hoc-quydinh">B. Quy định lịch học</button>
+          <button class="sub-btn" data-target="hocphi" data-scroll="hoc-camket">C. Cam kết 2 chiều</button>
+        </div>
+      </div>
+    </div>
+    <div id="content">
+      <!-- Giới thiệu section -->
+      <div id="gioithieu" class="section-content">
+        <h2>GIỚI THIỆU</h2>
+        <h3 id="gioi-info">1. Thông tin giáo viên</h3>
+        <ul>
+          <li><strong>Họ tên:</strong> Nguyễn Văn Hoàng Hà</li>
+          <li><strong>Ngày sinh:</strong> 05/09/2002</li>
+          <li><strong>Chứng chỉ, thành tích, bằng cấp:</strong>
+            <ul>
+              <li>Tốt nghiệp ĐH Ngoại thương</li>
+              <li>Chứng chỉ TESOL 150 giờ của Đại học Arizona State (Mỹ)</li>
+              <li>IELTS 8.5 (L + R: 9.0; S 8.0; W 7.5)</li>
+              <li>Đạt 9,6 kì thi THPTQG 2020 môn tiếng Anh</li>
+              <li>Giải Nhì HSG tiếng Anh cấp tỉnh 2020</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>2. Triết lý giảng dạy</h3>
+        <h4 id="gioi-mucdich">1. Mục đích giảng dạy</h4>
+        <p>Mình nhận ra mình có khả năng tiếp nhận ngôn ngữ thứ 2 (trong trường hợp này là tiếng Anh) rất tốt từ khi còn là một đứa trẻ. Khả năng này được thể hiện rõ khi mình lớn lên, trau dồi và học tập, khiến cho mình cảm thấy mình không chỉ giỏi trong việc học, mà mình còn có khả năng truyền đạt lại cho người khác. Mình tin rằng ngoại ngữ nói chung và tiếng Anh nói riêng là một công cụ mạnh mẽ, giúp mở rộng cơ hội, sự tự tin và kết nối của mọi người với thế giới. Khi người học có thể sử dụng được ngoại ngữ, họ có thể tiếp cận được nền giáo dục, sự nghiệp và các mối quan hệ chất lượng hơn.</p>
+        <p><strong>Trong ngắn hạn, mình muốn:</strong></p>
+        <ul>
+          <li>Xây dựng các thói quen trong lớp học theo ý muốn của riêng mình</li>
+          <li>Tạo ra các bài học thực tế, hỗ trợ cho học viên, giao tiếp nhiều hơn -- để học viên nói nhiều hơn, ít cảm thấy sợ sai khi mắc lỗi, từ đó đạt được tiến bộ rõ rệt trong từ vựng, phát âm, và độ trôi chảy</li>
+          <li>Tiếp tục tăng cường kỹ năng của bản thân trong việc thiết kế, đánh giá, nhận xét bài giảng, từ đó đáp ứng được nhu cầu của học viên ở các trình độ khác nhau, giúp họ phát triển một cách đồng nhất</li>
+        </ul>
+        <p><strong>Về lâu dài, mình muốn:</strong></p>
+        <ul>
+          <li>Trở thành 1 giáo viên giảng dạy tiếng Anh như ngôn ngữ thứ hai -- English as a Second Language (ESL) Teacher -- người có thể thiết kế những bài giảng thú vị cho những mục đích khác nhau (có thể là IELTS, tiếng Anh công sở, giao tiếp,...) và giúp học viên đạt được mục tiêu của họ.</li>
+          <li>Phát triển phong cách giảng dạy cân bằng giữa cấu trúc rõ ràng và môi trường học tập tích cực, để học viên vừa cảm thấy được thách thức, vừa cảm thấy an toàn.</li>
+          <li>Xây dựng profile chuyên nghiệp về lâu về dài thông qua kinh nghiệm giảng dạy, và một portfolio chứa những tiết học thành công.</li>
+        </ul>
+        <p>Cuối cùng, mục đích của mình không chỉ dừng lại ở việc dạy nội dung tiếng Anh, mà còn để giúp đỡ học viên trở nên độc lập trong cả học tập và đời sống.</p>
+
+        <h4 id="gioi-phongcach">2. Phong cách giảng dạy</h4>
+        <p>Phong cách giảng dạy của mình phù hợp nhất với Phương pháp Giao tiếp (Communicative Approach), đồng thời được củng cố bởi các ý tưởng cốt lõi từ Phương pháp Dạy học theo Tiếp nhận (Comprehension Approach) và Phương pháp Nhận thức (Cognitive Approach). Mình yêu thích dạy học theo hướng giao tiếp vì cách tiếp cận này tạo cho học viên một lý do thực sự để sử dụng tiếng Anh thông qua các hoạt động như <em>information gaps</em> (hoạt động thiếu thông tin), <em>role plays</em> (đóng vai) và giải quyết vấn đề; nhờ đó, ngôn ngữ trở thành công cụ để tương tác có ý nghĩa thay vì chỉ là những quy tắc cần ghi nhớ. Đồng thời, mình tin rằng học viên cần đầu vào dễ hiểu và một môi trường ít áp lực, nên mình thường dùng hình ảnh minh họa, hướng dẫn mẫu rõ ràng và dành những khoảng "thời gian im lặng" ngắn để học viên xử lý thông tin trước khi yêu cầu họ nói. Từ Phương pháp Nhận thức, mình vận dụng các chiến lược như hoạt động trước khi đọc/nghe (pre-reading/pre-listening), kỹ thuật "nhận biết" (noticing) và phản hồi lỗi một cách nhẹ nhàng, giúp học viên hiểu vì sao một cấu trúc/cách dùng lại đúng và dần trở thành những người học độc lập hơn.</p>
+        <p>Mình dự kiến sẽ dạy chủ yếu học sinh THCS/THPT và sinh viên đại học, đặc biệt là những người muốn tăng cường khả năng giao tiếp hằng ngày và có thể đang chuẩn bị cho các kỳ thi như vào lớp 10, THPTQT, IELTS,... Phong cách của mình phù hợp với nhóm học viên này vì nó cân bằng giữa tính cấu trúc và xây dựng sự tự tin: học viên luôn biết rõ "thành công" trông như thế nào, được luyện tập theo các bước hỗ trợ (có hướng dẫn → độc lập), và có nhiều cơ hội nói trong bầu không khí an toàn, không sợ sai. Mình cũng giữ tiết học mang tính đối thoại bằng cách đặt câu hỏi, dùng những ví dụ cá nhân ngắn và liên hệ nhiệm vụ học tập với đời sống thực tế của học viên (du lịch, học tập, công việc và các tình huống xã hội). Sự kết hợp này giúp học viên có động lực vì họ thấy ngay tiến bộ về độ trôi chảy và cảm nhận tiếng Anh thật sự hữu ích ngoài lớp học. Sau cùng, mình muốn học viên rời lớp với cảm giác vừa có năng lực, vừa tò mò---sẵn sàng tiếp tục sử dụng tiếng Anh vượt ra ngoài bài học.</p>
+
+        <h4 id="gioi-kythuat">3. Kỹ thuật giảng dạy</h4>
+        <p>Trong quá trình lên kế hoạch bài dạy, mình bắt đầu từ các mục tiêu rõ ràng, có thể đo lường được, sau đó thiết kế hoạt động theo trình tự: hướng dẫn/mẫu hóa (instruct/model) → luyện tập có hướng dẫn (guided practice) → luyện tập độc lập (independent practice) → đánh giá (assessment). Mình cố gắng tuân theo quy tắc 80/20, để học viên dành phần lớn thời gian trong lớp cho việc luyện tập, còn phần giáo viên nói sẽ ngắn gọn, rõ ràng và mang tính hỗ trợ. Để việc học "bám lâu", mình sử dụng các thói quen đơn giản, các từ viết tắt/ghi nhớ (ví dụ một checklist ngắn cho nhiệm vụ nói), làm mẫu và thường xuyên kiểm tra mức độ hiểu bài thông qua các câu hỏi. Mình cũng dùng ngôn ngữ tích cực, khích lệ để giúp học viên dám thử, đồng thời bình thường hóa việc mắc lỗi như một phần của quá trình học để các bạn cảm thấy an toàn khi nói.</p>
+        <p>Ở phần khởi động, mình thường dùng hình ảnh nhanh, câu hỏi ngắn hoặc mini-game để kích hoạt kiến thức nền và kết nối với chủ đề của bài học. Trong giai đoạn luyện tập có hướng dẫn, mình dùng khung câu (sentence frames), bài tập bổ trợ (substitution drills) và ví dụ do giáo viên dẫn dắt để học viên thực hành ngôn ngữ mới với sự hỗ trợ trước khi làm việc độc lập. Với luyện tập độc lập, mình ưu tiên các nhiệm vụ giao tiếp như <em>information gaps</em> (hoạt động thiếu thông tin), <em>role plays</em> (đóng vai) và giải quyết vấn đề theo cặp, vì học viên buộc phải dùng tiếng Anh với một mục đích thực tế. Mình tạo động lực hằng ngày bằng phản hồi cụ thể (ví dụ: "Bạn dùng 'next to' rất chuẩn!"), ghi nhận những tiến bộ nhỏ và liên hệ nhiệm vụ với mục tiêu đời sống như du lịch, thuyết trình ở trường hoặc IELTS Speaking.</p>
+        <p>Để đánh giá học viên, mình kết hợp giữa đánh giá quá trình (formative) như câu hỏi nhanh, bài kiểm tra ngắn không chấm điểm và quan sát hoạt động cặp/nhóm; cùng với đánh giá theo năng lực thực hành (performance-based) như đóng vai, thuyết trình và các nhiệm vụ mang tính ứng dụng. Mình thích dạng đánh giá theo năng lực thực hành vì nó chân thực hơn và cho thấy học viên có thể thực sự sử dụng ngôn ngữ hay không, thay vì chỉ nhận diện đúng/sai. Mình cũng dùng rubric hoặc checklist đơn giản để việc chấm điểm nhất quán và để học viên biết rõ tiêu chí "thành công" là gì. Nói tóm lại, các kỹ thuật của mình hướng tới việc cân bằng giữa cấu trúc bài học và xây dựng sự tự tin, để học viên luyện tập nhiều, giao tiếp có ý nghĩa và nhìn thấy tiến bộ rõ ràng theo thời gian.</p>
+      </div>
+
+      <!-- Lộ trình giảng dạy section -->
+      <div id="lo_trinh" class="section-content">
+        <h2>PHẦN I: LỘ TRÌNH GIẢNG DẠY</h2>
+        <h3 id="lo-giaotrinh">1. Giáo trình sử dụng: New Round Up 1-6</h3>
+        <p>Bộ sách này được thiết kế theo mô hình "xoáy ốc" (spiral learning): các chủ điểm ngữ pháp (Thì, Danh từ, Đại từ,...) sẽ lặp lại ở các cấp độ cao hơn nhưng với độ chi tiết, ngoại lệ và cấu trúc phức tạp hơn. Mỗi bài học thường bắt đầu bằng bảng quy tắc (Grammar boxes), sau đó là các bài tập thực hành đa dạng (điền từ, chọn đáp án, viết câu) và kết thúc bằng phần kiểm tra tiến độ (Progress Check)</p>
+        <h3>2. Lộ trình cụ thể</h3>
+        <h4 id="lo-giai-doan-1">Giai đoạn 1: Xây dựng nền tảng (New Round Up 1 & 2)</h4>
+        <ul>
+          <li><strong>Đối tượng:</strong> Người mới bắt đầu hoặc học sinh tiểu học.</li>
+          <li><strong>Trọng tâm kiến thức:</strong>
+            <ul>
+              <li><strong>Danh từ & Đại từ:</strong> Số ít/số nhiều (Plurals), Đại từ nhân xưng (Personal Pronouns).</li>
+              <li><strong>Động từ cơ bản:</strong> To be, Have got, Can.</li>
+              <li><strong>Thì căn bản:</strong> Hiện tại đơn (Present Simple) và Hiện tại tiếp diễn (Present Continuous).</li>
+            </ul>
+          </li>
+          <li><strong>Mục tiêu:</strong> Hiểu cách cấu tạo câu đơn giản và các khái niệm ngữ pháp cơ bản nhất về sự vật, hành động thường ngày.</li>
+        </ul>
+        <h4 id="lo-giai-doan-2">Giai đoạn 2: Phát triển kỹ năng (New Round Up 3 & 4)</h4>
+        <ul>
+          <li><strong>Đối tượng:</strong> Trình độ Sơ cấp (Elementary) đến Tiền trung cấp (Pre-Intermediate).</li>
+          <li><strong>Trọng tâm kiến thức:</strong>
+            <ul>
+              <li><strong>Hệ thống Thì:</strong> Mở rộng sang Quá khứ đơn (Past Simple), Hiện tại hoàn thành (Present Perfect), Quá khứ tiếp diễn (Past Continuous) và các dạng Tương lai (Will, Be going to).</li>
+              <li><strong>Cấu trúc mới:</strong> Câu điều kiện (Conditionals), Thể bị động (Passive Voice) cơ bản, So sánh tính từ (Comparisons).</li>
+              <li><strong>Từ loại:</strong> Trạng từ (Adverbs), Đại từ quan hệ (Relatives).</li>
+            </ul>
+          </li>
+          <li><strong>Mục tiêu:</strong> Có thể kể chuyện về quá khứ, dự định tương lai và mô tả sự vật một cách chi tiết hơn.</li>
+        </ul>
+        <h4 id="lo-giai-doan-3">Giai đoạn 3: Hoàn thiện & Nâng cao (New Round Up 5 & 6)</h4>
+        <ul>
+          <li><strong>Đối tượng:</strong> Trình độ Trung cấp (Intermediate) đến Trên trung cấp (Upper-Intermediate).</li>
+          <li><strong>Trọng tâm kiến thức:</strong>
+            <ul>
+              <li><strong>Ngữ pháp phức tạp:</strong> Câu gián tiếp (Reported Speech), Câu điều kiện loại 2 & 3, Ước muốn (Wishes), Cấu trúc nhờ vả (Causative Form).</li>
+              <li><strong>Phân tích sâu:</strong> Danh động từ và Động từ nguyên mẫu (Infinitive/-ing form), Các loại mệnh đề (Thời gian, Mục đích, Nhượng bộ, Kết quả).</li>
+              <li><strong>Cấu trúc nhấn mạnh:</strong> Đảo ngữ (Inversion), Nhấn mạnh (Emphasis).</li>
+            </ul>
+          </li>
+          <li><strong>Mục tiêu:</strong> Làm chủ các cấu trúc ngữ pháp khó, phục vụ cho việc viết học thuật hoặc các kỳ thi chứng chỉ quốc tế (như IELTS, Cambridge FCE).</li>
+        </ul>
+        <h3 id="lo-phuongphap">3. Phương pháp học bộ giáo trình này hiệu quả</h3>
+        <p>Để đạt kết quả tốt nhất, bạn nên áp dụng quy trình sau cho mỗi cuốn sách:</p>
+        <ol>
+          <li><strong>Học quy tắc:</strong> Đọc kỹ các bảng tóm tắt màu sắc ở đầu mỗi unit. Đừng bỏ qua các lưu ý về ngoại lệ (Note/But).</li>
+          <li><strong>Thực hành:</strong> Làm lần lượt các bài tập. Sử dụng bút chì để có thể tẩy xóa và làm lại khi cần.</li>
+          <li><strong>Kiểm tra (Progress Check):</strong> Sau mỗi 2-3 unit, bộ sách luôn có bài Progress Check. Hãy làm phần này một cách nghiêm túc để biết mình còn yếu ở đâu.</li>
+          <li><strong>Ôn tập tổng hợp (Revision):</strong> Cuối mỗi cuốn sách có các bài Revision tổng hợp từ unit 1 đến các unit hiện tại. Đây là bước quan trọng để củng cố trí nhớ dài hạn.</li>
+          <li><strong>Nghe và Phát âm:</strong> Kết hợp nghe các đoạn hội thoại mẫu trong sách để nắm bắt ngữ điệu và cách dùng từ trong ngữ cảnh thực tế.</li>
+        </ol>
+      </div>
+
+      <!-- Học phí, quy định & cam kết section -->
+      <div id="hocphi" class="section-content">
+        <h2>PHẦN 2: HỌC PHÍ, QUY ĐỊNH & CAM KẾT</h2>
+        <h3>A. Học phí và thanh toán</h3>
+        <h4 id="hoc-bang">1. Bảng học phí</h4>
+        <table>
+          <tr>
+            <th>Bộ giáo trình</th>
+            <th>1 kèm 1 HV</th>
+            <th>Nhóm 2 HV</th>
+            <th>Nhóm 3-5 HV</th>
+            <th>Nhóm 6-8 HV</th>
+            <th>Lớp 9-12 HV</th>
+          </tr>
+          <tr>
+            <td>New Round Up 1</td>
+            <td>6.000.000</td>
+            <td>4.200.000</td>
+            <td>3.000.000</td>
+            <td>2.400.000</td>
+            <td>1.800.000</td>
+          </tr>
+          <tr>
+            <td>New Round Up 2</td>
+            <td>7.200.000</td>
+            <td>5.040.000</td>
+            <td>3.600.000</td>
+            <td>2.880.000</td>
+            <td>2.160.000</td>
+          </tr>
+          <tr>
+            <td>New Round Up 3</td>
+            <td>8.400.000</td>
+            <td>5.880.000</td>
+            <td>4.200.000</td>
+            <td>3.360.000</td>
+            <td>2.520.000</td>
+          </tr>
+          <tr>
+            <td>New Round Up 4</td>
+            <td>9.600.000</td>
+            <td>6.720.000</td>
+            <td>4.800.000</td>
+            <td>3.840.000</td>
+            <td>2.880.000</td>
+          </tr>
+          <tr>
+            <td>New Round Up 5</td>
+            <td>10.800.000</td>
+            <td>7.560.000</td>
+            <td>5.400.000</td>
+            <td>4.320.000</td>
+            <td>3.240.000</td>
+          </tr>
+          <tr>
+            <td>New Round Up 6</td>
+            <td>12.000.000</td>
+            <td>8.400.000</td>
+            <td>6.000.000</td>
+            <td>4.800.000</td>
+            <td>3.600.000</td>
+          </tr>
+        </table>
+        <div class="highlight-box">
+          Đơn vị: VNĐ/học sinh/khóa
+        </div>
+        <h4 id="hoc-hinhthuc">2. Hình thức và Thời hạn thanh toán</h4>
+        <ul>
+          <li><strong>Hình thức:</strong> Học phí được thu theo <strong>Khóa học</strong>. Phụ huynh có thể lựa chọn đóng 1 lần (toàn khóa) hoặc chia làm 2 đợt (mỗi đợt 12 buổi).</li>
+          <li><strong>Thời hạn:</strong> Học phí cần được hoàn tất vào <strong>buổi học đầu tiên</strong> của khóa học hoặc đợt học.</li>
+          <li><strong>Phương thức:</strong> Chuyển khoản qua STK sau:
+            <ul>
+              <li><strong>Tên người thụ hưởng:</strong> NGUYEN VAN HOANG HA</li>
+              <li><strong>Số tài khoản:</strong> 19073864602019</li>
+              <li><strong>Ngân hàng thụ hưởng:</strong> TECHCOMBANK</li>
+            </ul>
+          </li>
+        </ul>
+        <h4 id="hoc-uu-dai">3. Chính sách ưu đãi</h4>
+        <ul>
+          <li><strong>Ưu đãi đóng sớm:</strong> Giảm ngay <strong>5%</strong> tổng học phí khi thanh toán trọn gói 24 buổi trước ngày khai giảng.</li>
+          <li><strong>Học bổng giới thiệu:</strong> Tặng voucher giảm giá <strong>5%</strong> cho khóa học kế tiếp khi giới thiệu học viên mới đăng ký thành công.</li>
+        </ul>
+        <h3 id="hoc-quydinh">B. Quy định về lịch học và nghỉ phép</h3>
+        <ul>
+          <li>Lịch học cố định đã thống nhất giữa giáo viên và học viên sẽ được giữ nguyên để đảm bảo tiến độ</li>
+          <li>Đi muộn, vào muộn: Nếu học viên vào muộn quá 10 phút, buổi học sẽ không được kéo dài hoặc bù giờ. Thời gian đó coi như đã mất</li>
+          <li>Báo nghỉ/Đổi lịch: học viên cần báo trước cho giáo viên trước ít nhất 12 tiếng. Mỗi tháng chỉ đổi lịch tối đa 2 lần, nhằm mục đích tôn trọng thời gian đã sắp xếp của cả hai bên và giữ nhịp học ổn định</li>
+          <li>Vắng không phép/Báo muộn: Nếu học viên nghỉ học không thông báo, hoặc quá sát giờ (dưới 12 tiếng), buổi học đó vẫn bị tính và không được hoàn/bù phí. Thời gian đó giáo viên đã dành cho học viên và không thể lấp đầy vào phút chót</li>
+          <li>Lớp nhóm: giáo viên không bù buổi cho cá nhân vắng mặt. Nếu học viên vắng, cần tự xem lại bài qua tài liệu/hỏi các bạn đã đi học. Nếu học viên vắng quá nhiều buổi (trên 3 buổi/tháng), giáo viên sẽ trao đổi về việc tạm dừng/chuyển đổi hình thức học để đảm bảo chất lượng chung của lớp.</li>
+        </ul>
+        <div class="highlight-box">
+          Lưu ý quan trọng: giáo viên không hoàn lại học phí cho những buổi còn lại đã đóng cho học viên đăng ký học rồi bỏ giữa chừng. Học phí học viên đóng là đầu tư cho thời gian, công sức và kiến thức giáo viên chuẩn bị trong suốt hời gian đó, không phải chỉ để "lên lớp". Việc học viên ngưng học đột ngột không chỉ làm lãng phí nguồn lực đã bỏ ra, mà còn làm đứt gãy tiến độ và sự đầu tư nghiêm túc của chính học viên.
+        </div>
+        <h3 id="hoc-camket">C. Cam kết 2 chiều</h3>
+        <p><em>Mình cam kết:</em></p>
+        <ul>
+          <li>Dạy học viên bằng sự tận tâm và trách nhiệm. Mình không dạy rập khuôn, mà sẽ điều chỉnh nội dung, tốc độ và phương pháp dựa tên phản ứng và tiến độ thực tế của học viên trong từng buổi học.</li>
+          <li>Trả lời mọi thắc mắc liên quan đến bài học một cách cụ thể và chi tiết, giúp học viên hiểu rõ vấn đề</li>
+          <li>Cung cấp tài liệu, bài tập, gửi phản hổi kịp thời để hỗ trợ học viên tối đa ngoài giờ học</li>
+        </ul>
+        <p><em>Đồng thời mình cũng cần cam kết từ học viên (là bạn) bao gồm:</em></p>
+        <ul>
+          <li>Đi học đầy đủ và đúng giờ: Học ngôn ngữ là xây dựng thói quen cho não bộ. Nếu học viên liên tục vắng hoặc trễ, não sẽ không có cơ hội hình thành và củng cố các đường dẫn thần kinh cần thiết cho phản xạ ngôn ngữ</li>
+          <li>Làm bài tập về nhà đầy đủ: Thời gian trên lớp chỉ để tiếp nhận hướng dẫn và thực hành có phản hồi. Phần lớn việc "tiêu hóa" và "chuyển hóa" kiến thức thành kỹ năng diễn ra ở nhà thông qua việc luyện tập lặp đi lặp lại. Không có bước này, học viên khó có thể tiến bộ thực sự</li>
+          <li>Trung thực và chủ động: Hãy cho mình biết khi bạn không hiểu, bạn thấy chán, hoặc khi bạn có khó khăn riêng. Việc học chỉ hiệu quả khi được xây dựng trên sự tin tưởng và hợp tác giữa hai bên.</li>
+        </ul>
+        <div class="highlight-box">
+          Lưu ý: nếu học viên không thể giữ được các cam kết cơ bản trên, mình buộc phải xem xét việc tạm dừng lớp học để đảm bảo chất lượng, và sẽ không hoàn lại học phí cho những buổi còn lại. Mình hi vọng chúng ta có thể cùng nhau tạo ra một môi trường học tập nghiêm túc, tôn trọng và hiệu quả.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // JavaScript to handle section switching, sub-navigation and highlighting
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.section-content');
+      const navItems = document.querySelectorAll('.nav-item');
+      const mainBtns = document.querySelectorAll('.main-btn');
+      const subBtns = document.querySelectorAll('.sub-btn');
+      let activeHeading = null;
+      function showSection(id) {
+        sections.forEach(sec => {
+          if (sec.id === id) {
+            sec.classList.add('active');
+          } else {
+            sec.classList.remove('active');
+          }
+        });
+      }
+      // Show default first section and its sub-menu
+      showSection('gioithieu');
+      // Toggle sub navigation display for main buttons
+      mainBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-target');
+          // Show the selected section
+          showSection(target);
+          // Show corresponding sub-nav and hide others
+          navItems.forEach(item => {
+            const sub = item.querySelector('.sub-nav');
+            if (item.contains(btn)) {
+              sub.style.display = 'block';
+            } else {
+              sub.style.display = 'none';
+            }
+          });
+        });
+      });
+      // Handle sub navigation clicks
+      subBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation(); // prevent triggering parent handler
+          // Remove active class from all sub buttons
+          subBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const sectionId = btn.getAttribute('data-target');
+          const scrollId = btn.getAttribute('data-scroll');
+          // Show section if not already
+          showSection(sectionId);
+          // Scroll to the heading
+          const targetEl = document.getElementById(scrollId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Remove previous highlight
+            if (activeHeading) {
+              activeHeading.classList.remove('highlight-target');
+            }
+            // Add highlight to current heading
+            targetEl.classList.add('highlight-target');
+            activeHeading = targetEl;
+          }
+        });
+      });
+      // Initially display only the first sub-nav
+      navItems.forEach((item, idx) => {
+        const sub = item.querySelector('.sub-nav');
+        if (idx === 0) {
+          sub.style.display = 'block';
+        } else {
+          sub.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
